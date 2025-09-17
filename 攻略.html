@@ -1,0 +1,1431 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成都→丽江高原自驾全攻略（10.16-10.25）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        // Tailwind配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // 主色调：蓝色（代表信任与安全，适配旅行攻略场景）
+                        secondary: '#f59e0b', // 辅助色：橙色（代表活力与温暖，突出重点信息）
+                        accent: '#10b981', // 强调色：绿色（用于成功状态和安全提示）
+                        danger: '#ef4444', // 危险色：红色（用于高反风险和紧急提示）
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans text-neutral-800">
+    <!-- 顶部导航栏 - 固定定位 -->
+    <header class="sticky top-0 z-50 bg-white bg-opacity-90 bg-blur shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <h1 class="text-xl sm:text-2xl font-bold text-primary flex items-center">
+                    <i class="fa fa-road mr-2 text-secondary"></i>
+                    <span class="hidden sm:inline">成都→丽江</span>高原自驾攻略
+                </h1>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="lg:hidden text-neutral-700 hover:text-primary transition-colors">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+                
+                <!-- 桌面端导航菜单 -->
+                <nav class="hidden lg:flex space-x-6">
+                    <a href="#overview" class="text-neutral-700 hover:text-primary font-medium transition-colors">行程概览</a>
+                    <a href="#altitude-sickness" class="text-neutral-700 hover:text-primary font-medium transition-colors">高反安全</a>
+                    <a href="#medical-resources" class="text-neutral-700 hover:text-primary font-medium transition-colors">医疗补给</a>
+                    <a href="#daily-itinerary" class="text-neutral-700 hover:text-primary font-medium transition-colors">每日行程</a>
+                    <a href="#charts" class="text-neutral-700 hover:text-primary font-medium transition-colors">数据图表</a>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 - 初始隐藏 -->
+        <nav id="mobileMenu" class="hidden lg:hidden bg-white border-t border-neutral-200">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#overview" class="block py-2 text-neutral-700 hover:text-primary font-medium transition-colors">行程概览</a>
+                <a href="#altitude-sickness" class="block py-2 text-neutral-700 hover:text-primary font-medium transition-colors">高反安全</a>
+                <a href="#medical-resources" class="block py-2 text-neutral-700 hover:text-primary font-medium transition-colors">医疗补给</a>
+                <a href="#daily-itinerary" class="block py-2 text-neutral-700 hover:text-primary font-medium transition-colors">每日行程</a>
+                <a href="#charts" class="block py-2 text-neutral-700 hover:text-primary font-medium transition-colors">数据图表</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- 行程标题卡片 -->
+        <section class="mb-10 bg-gradient-to-r from-primary to-primary/80 text-white rounded-xl shadow-card overflow-hidden">
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-shadow mb-4 sm:mb-0">成都→丽江高原自驾全攻略</h2>
+                    <div class="bg-white/20 px-4 py-2 rounded-full text-sm font-medium">
+                        <i class="fa fa-calendar mr-1"></i> 2025.10.16-10.25（10天）
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <p class="text-sm text-white/80 mb-1">旅行人数</p>
+                        <p class="text-lg font-semibold"><i class="fa fa-users mr-1"></i> 夫妻2人</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <p class="text-sm text-white/80 mb-1">总里程</p>
+                        <p class="text-lg font-semibold"><i class="fa fa-map-o mr-1"></i> 约1800公里</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <p class="text-sm text-white/80 mb-1">海拔范围</p>
+                        <p class="text-lg font-semibold"><i class="fa fa-mountain mr-1"></i> 500m-4718m</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <p class="text-sm text-white/80 mb-1">车型建议</p>
+                        <p class="text-lg font-semibold"><i class="fa fa-car mr-1"></i> 坦克300</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 行程概览部分 -->
+        <section id="overview" class="mb-12 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                    <i class="fa fa-info"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-neutral-800">行程核心亮点与基本信息</h2>
+            </div>
+
+            <!-- 行程亮点卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                        <i class="fa fa-star text-secondary mr-2"></i>行程亮点
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                            <div>
+                                <p class="font-medium">高原秋色极致体验</p>
+                                <p class="text-neutral-600 text-sm">2025年10月中下旬正值川西滇北最佳观赏期，沿途可领略新都桥金黄柏杨、稻城亚丁七彩秋林、梅里雪山日照金山、泸沽湖碧蓝秋水。</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                            <div>
+                                <p class="font-medium">专业级摄影规划</p>
+                                <p class="text-neutral-600 text-sm">精选新都桥摄影天堂、稻城亚丁三神山、梅里雪山日照金山等最佳拍摄点，提供无人机与相机具体拍摄建议。</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                            <div>
+                                <p class="font-medium">文化深度沉浸体验</p>
+                                <p class="text-neutral-600 text-sm">安排摩梭家访、丽江古城纳西文化体验等活动，深入了解藏文化、摩梭文化的神秘与独特。</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                            <div>
+                                <p class="font-medium">全维度高反安全保障</p>
+                                <p class="text-neutral-600 text-sm">整合专业高反科普、急救处理、沿途医疗点定位、氧气/药物补给指南，适配每日行程节奏。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 基本信息表格 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                        <i class="fa fa-list-alt text-secondary mr-2"></i>基本信息
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-neutral-200">
+                            <tbody class="divide-y divide-neutral-200">
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700 w-1/3">旅行时间</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">2025年10月16日-10月25日（共10天，含成都集合日）</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">旅行人数</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">夫妻2人</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">体力要求</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">中等（每天车程+游玩不超过11小时）</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">海拔范围</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">500m-4718m（逐步适应高原环境）</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">总里程数</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">约1800公里</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">车型建议</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">坦克300（底盘高、动力足）；备选丰田普拉多（每日加200元）</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 高反安全科普部分 -->
+        <section id="altitude-sickness" class="mb-12 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-danger flex items-center justify-center text-white mr-3">
+                    <i class="fa fa-medkit"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-neutral-800">高反安全科普与应对体系</h2>
+            </div>
+
+            <!-- 高反核心认知 -->
+            <div class="bg-white rounded-xl shadow-card p-6 mb-6 hover:shadow-card-hover transition-shadow duration-300">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fa fa-book text-secondary mr-2"></i>高反核心认知
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <p class="font-medium mb-1">定义</p>
+                        <p class="text-neutral-600 text-sm pl-4 border-l-2 border-primary">人体急速进入海拔3000m以上低压低氧环境，引发头痛、失眠、呼吸困难等不适，严重时诱发高原肺水肿（HAPE）或高原脑水肿（HACE），危及生命。</p>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-1">高发时段</p>
+                        <p class="text-neutral-600 text-sm pl-4 border-l-2 border-primary">抵达高海拔后6-12小时，海拔单日上升超1000m时风险翻倍。</p>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-1">关键原则</p>
+                        <p class="text-neutral-600 text-sm pl-4 border-l-2 border-primary">高反不可预测，与体质无绝对关联，"量力而行、及时下撤"是核心准则。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 严重高反识别与急救 -->
+            <div class="bg-white rounded-xl shadow-card p-6 mb-6 hover:shadow-card-hover transition-shadow duration-300">
+                <h3 class="text-xl font-semibold text-danger mb-4 flex items-center">
+                    <i class="fa fa-exclamation-triangle text-secondary mr-2"></i>严重高反识别与急救（生死攸关）
+                </h3>
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-neutral-200">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">高反类型</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">典型症状</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">立即应对措施</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">优先级</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-200">
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-medium text-neutral-700">高原肺水肿（HAPE）</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>休息时仍呼吸困难、胸闷</li>
+                                        <li>咳嗽带粉红色泡沫痰</li>
+                                        <li>口唇发紫、血氧饱和度＜70%</li>
+                                    </ul>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>原地停止活动，保持半坐姿势</li>
+                                        <li>持续吸氧（流量5-8L/min）</li>
+                                        <li>立即联系景区救援/拨打120</li>
+                                        <li>尽快下撤至3000m以下海拔</li>
+                                    </ul>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-danger font-medium">最高（1小时内未处理可能致命）</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-medium text-neutral-700">高原脑水肿（HACE）</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>剧烈头痛（布洛芬无法缓解）</li>
+                                        <li>喷射性呕吐</li>
+                                        <li>步态不稳（无法沿直线行走）</li>
+                                        <li>意识模糊（无法倒序说手机号）</li>
+                                    </ul>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>立即停止上升，全速下撤至低海拔</li>
+                                        <li>持续吸氧，避免喂食喂水</li>
+                                        <li>联系医疗救援，途中保持患者清醒</li>
+                                        <li>禁止自驾，优先选景区救援车</li>
+                                    </ul>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-danger font-medium">最高（脑功能障碍不可逆）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 简易脑水肿测试法 -->
+                <div class="bg-neutral-50 p-4 rounded-lg border-l-4 border-danger">
+                    <p class="font-medium text-danger mb-2">简易脑水肿测试法（5分钟快速判断）：</p>
+                    <ol class="list-decimal list-inside space-y-2 text-neutral-600 text-sm">
+                        <li>让患者"脚跟碰脚尖"沿直线走5米，步态摇晃则异常；</li>
+                        <li>让患者倒序说手机号后4位，卡顿/错误则异常；</li>
+                        <li>让患者用食指快速指向"鼻子→耳朵→眼睛"，偏差大则异常。</li>
+                    </ol>
+                    <p class="mt-2 text-sm font-medium text-danger">• 任意一项无法完成，立即启动急救流程。</p>
+                </div>
+            </div>
+
+            <!-- 高反预防与药物准备 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- 药物预防 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                        <i class="fa fa-pills text-secondary mr-2"></i>药物预防（提前规划）
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-neutral-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">药物名称</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">服用时机</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">作用</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">注意事项</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-neutral-200">
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">红景天（胶囊/口服液）</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">出发前7-10天</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">增强血液携氧能力</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">效果因人而异</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">复方丹参滴丸</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">出现轻微头痛时</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">缓解脑部缺氧不适</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">应急症状缓解药</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">乙酰唑胺</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">医生指导下使用</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">加速适应低氧环境</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">青光眼、肾病患者禁用</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 必备药品清单 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                        <i class="fa fa-first-aid text-secondary mr-2"></i>必备药品清单（缺一不可）
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-neutral-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">类别</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">药品名称</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">用途</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">用法</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-neutral-200">
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">止疼药</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">布洛芬</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">缓解高反头痛</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">成人1粒/次，间隔4-6小时</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">感冒药</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">复方氨酚烷胺片</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">预防/治疗感冒</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">按说明书服用</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">肠胃药</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">蒙脱石散+健胃消食片</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">应对水土不服</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">腹泻1袋/次，腹胀3片/次</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-sm font-medium text-neutral-700">能量补充</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">葡萄糖口服液</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">快速补能</td>
+                                    <td class="px-4 py-3 text-sm text-neutral-600">头晕时立即饮用1支</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 高原行为准则 -->
+            <div class="bg-white rounded-xl shadow-card p-6 mb-6 hover:shadow-card-hover transition-shadow duration-300">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fa fa-list-ol text-secondary mr-2"></i>高原行为准则（降低风险80%）
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">1</div>
+                        <div>
+                            <p class="font-medium">运动禁忌</p>
+                            <p class="text-neutral-600 text-sm">初到高原3天内避免跑跳、大声呼喊、快速爬楼梯，走路速度"比平时慢一半"。</p>
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">2</div>
+                        <div>
+                            <p class="font-medium">饮食原则</p>
+                            <p class="text-neutral-600 text-sm">每日喝2-3L温水，多吃高碳水、易消化蛋白，忌辣/油/过饱（7分饱），严禁饮酒。</p>
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">3</div>
+                        <div>
+                            <p class="font-medium">保暖防晒</p>
+                            <p class="text-neutral-600 text-sm">备防风冲锋衣+抓绒内胆，暖宝宝贴腰腹/膝盖/脚底；防晒用SPF50+防晒霜+面罩+墨镜。</p>
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">4</div>
+                        <div>
+                            <p class="font-medium">洗浴禁忌</p>
+                            <p class="text-neutral-600 text-sm">海拔3000m以上前2天不洗澡/洗头，后续洗澡≤10分钟（水温38℃左右），洗完立即擦干。</p>
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">5</div>
+                        <div>
+                            <p class="font-medium">睡眠建议</p>
+                            <p class="text-neutral-600 text-sm">保证7-8小时睡眠，不服用安眠药（抑制呼吸），可开酒店弥散供氧（流量1-2L/min）。</p>
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">6</div>
+                        <div>
+                            <p class="font-medium">过敏风险规避</p>
+                            <p class="text-neutral-600 text-sm">避免近距离接触枯草、牦牛粪便，观景时戴N95口罩（兼顾防晒与防过敏原）。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 紧急救援提示 -->
+            <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                <h3 class="text-xl font-semibold text-danger mb-4 flex items-center">
+                    <i class="fa fa-phone-square text-secondary mr-2"></i>紧急救援提示
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="font-medium mb-3">通用急救电话</p>
+                        <div class="bg-neutral-50 p-3 rounded-lg border-l-4 border-primary mb-4">
+                            <p class="text-lg font-semibold text-primary">120</p>
+                            <p class="text-neutral-600 text-sm">高原信号弱时，可同步联系酒店/景区转接</p>
+                        </div>
+
+                        <p class="font-medium mb-3">景区专属救援</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fa fa-map-marker text-danger mr-2"></i>
+                                <span class="text-neutral-700">稻城亚丁景区：</span>
+                                <span class="ml-auto text-primary font-medium">0836-6966027</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-map-marker text-danger mr-2"></i>
+                                <span class="text-neutral-700">梅里雪山景区：</span>
+                                <span class="ml-auto text-primary font-medium">0887-8414949</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-map-marker text-danger mr-2"></i>
+                                <span class="text-neutral-700">明永冰川景区：</span>
+                                <span class="ml-auto text-primary font-medium">0887-8414949</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-map-marker text-danger mr-2"></i>
+                                <span class="text-neutral-700">玉龙雪山景区：</span>
+                                <span class="ml-auto text-primary font-medium">0888-5131111</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-map-marker text-danger mr-2"></i>
+                                <span class="text-neutral-700">泸沽湖景区：</span>
+                                <span class="ml-auto text-primary font-medium">0888-5881177</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-medium mb-3">安全红线</p>
+                        <div class="bg-neutral-50 p-4 rounded-lg border-l-4 border-danger">
+                            <ul class="space-y-3">
+                                <li class="flex">
+                                    <i class="fa fa-ban text-danger mt-1 mr-3 flex-shrink-0"></i>
+                                    <p class="text-neutral-700">严重高反不自驾，下撤选救援车</p>
+                                </li>
+                                <li class="flex">
+                                    <i class="fa fa-ban text-danger mt-1 mr-3 flex-shrink-0"></i>
+                                    <p class="text-neutral-700">不隐瞒高反症状</p>
+                                </li>
+                                <li class="flex">
+                                    <i class="fa fa-ban text-danger mt-1 mr-3 flex-shrink-0"></i>
+                                    <p class="text-neutral-700">感冒未愈不上高海拔</p>
+                                </li>
+                                <li class="flex">
+                                    <i class="fa fa-ban text-danger mt-1 mr-3 flex-shrink-0"></i>
+                                    <p class="text-neutral-700">景区徒步必结伴（偏远区域无信号）</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-primary/10 rounded-lg">
+                            <p class="font-medium text-primary mb-2">紧急救援流程提示</p>
+                            <p class="text-neutral-600 text-sm">1. 立即停止活动，稳定状态<br>2. 联系景区专属救援（响应更快）<br>3. 同步联系酒店/医疗点<br>4. 记录关键信息，配合救援</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 医疗资源与氧气补给部分 -->
+        <section id="medical-resources" class="mb-12 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white mr-3">
+                    <i class="fa fa-hospital-o"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-neutral-800">沿途医疗资源与氧气/药物补给点分布</h2>
+            </div>
+
+            <!-- 医疗资源分布表格 -->
+            <div class="bg-white rounded-xl shadow-card p-6 mb-6 hover:shadow-card-hover transition-shadow duration-300 overflow-hidden">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fa fa-map text-secondary mr-2"></i>医疗资源分布（按行程顺序）
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-neutral-200">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">日期</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">当日行程核心</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">医疗机构信息</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">氧气/药物补给点</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">适配场景</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-200">
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-medium text-neutral-700">10.16</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">北京→成都（集合日）</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">无（低海拔无需专属医疗点）</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">武侯区双楠路药店<br>医用氧10-15元/罐</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">出发前备齐高反物资</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-medium text-neutral-700">10.17</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">成都→新都桥</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">康定市人民医院<br>新都桥镇卫生院</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">康定"雪域大药房"<br>新都桥"高原药房"</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">折多山后高反应急</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-medium text-neutral-700">10.19</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">稻城亚丁一日游</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">香格里拉镇亚丁景区医疗点<br>稻城县人民医院</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">香格里拉镇"亚丁药房"<br>医用氧30元/罐</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">亚丁徒步前备足氧气</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-medium text-neutral-700">10.23</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">丽江→泸沽湖</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">泸沽湖环湖诊所（里格村）</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">泸沽湖大落水村超市<br>医用氧30元/罐</td>
+                                <td class="px-4 py-3 text-sm text-neutral-600">环湖后缓解疲劳</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 氧气购买避坑指南 -->
+            <div class="bg-white rounded-xl shadow-card p-6 mb-6 hover:shadow-card-hover transition-shadow duration-300">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fa fa-shield text-secondary mr-2"></i>氧气购买避坑指南
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-medium">优先渠道</p>
+                            <p class="text-neutral-600 text-sm">低海拔城市（成都、康定）＞县城（理塘、德钦）＞景区内（亚丁、明永冰川），景区内价格可能翻倍（如明永冰川景区内40元/罐）。</p>
+                        </div>
+                    </li>
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-medium">避免"野氧"</p>
+                            <p class="text-neutral-600 text-sm">不买私人兜售无品牌氧气瓶，可能存在二次灌装、氧浓度不足（＜90%）问题，认准"医用氧"标识。</p>
+                        </div>
+                    </li>
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-medium">设备选择</p>
+                            <p class="text-neutral-600 text-sm">
+                                • 便携氧气瓶（1000ml）：适合景区徒步，1罐可吸30分钟（间歇性）<br>
+                                • 氧气袋（42L）：县城医院可充气（30元/次），适合车程中/酒店持续吸氧，性价比高
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-medium">康定加氧点</p>
+                            <p class="text-neutral-600 text-sm">康定市兴康气体有限公司可给氧气钢瓶加氧气，24小时服务，4升氧气60元。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 紧急救援详细流程 -->
+            <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                <h3 class="text-xl font-semibold text-danger mb-4 flex items-center">
+                    <i class="fa fa-steps text-secondary mr-2"></i>紧急救援详细流程
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="font-medium mb-3">通用紧急救援步骤</p>
+                        <div class="space-y-3">
+                            <div class="bg-neutral-50 p-3 rounded-lg border-l-4 border-primary">
+                                <p class="font-medium text-primary">第一步：立即停止活动，稳定状态</p>
+                                <p class="text-neutral-600 text-sm">找避风处坐下/半坐，过敏发作先用药，高反发作参照急救措施。</p>
+                            </div>
+                            <div class="bg-neutral-50 p-3 rounded-lg border-l-4 border-primary">
+                                <p class="font-medium text-primary">第二步：联系专属救援</p>
+                                <p class="text-neutral-600 text-sm">拨打景区救援电话，说明具体位置、症状、同行人数与联系方式。</p>
+                            </div>
+                            <div class="bg-neutral-50 p-3 rounded-lg border-l-4 border-primary">
+                                <p class="font-medium text-primary">第三步：同步联系酒店/医疗点</p>
+                                <p class="text-neutral-600 text-sm">若救援需等待，联系酒店协助协调车辆，靠近县城直接拨打急诊电话。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <p class="font-medium mb-3">高原肺水肿（HAPE）急救流程</p>
+                            <div class="bg-neutral-50 p-3 rounded-lg border-l-4 border-danger">
+                                <ul class="text-neutral-600 text-sm space-y-1 list-disc list-inside">
+                                    <li>绝对半卧位休息，持续吸氧（6-8L/min）</li>
+                                    <li>口服呋塞米(速尿)40毫克/日</li>
+                                    <li>硝苯地平减少肺水肿</li>
+                                    <li>病情稳定后迅速转移至低海拔</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-medium mb-3">高原脑水肿（HACE）急救流程</p>
+                            <div class="bg-neutral-50 p-3 rounded-lg border-l-4 border-danger">
+                                <ul class="text-neutral-600 text-sm space-y-1 list-disc list-inside">
+                                    <li>立即卧床休息，给予吸氧</li>
+                                    <li>尽快转移到低海拔地区</li>
+                                    <li>甘露醇等脱水剂降低颅内压</li>
+                                    <li>尽早使用地塞米松减轻脑水肿</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据图表部分 -->
+        <section id="charts" class="mb-12 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white mr-3">
+                    <i class="fa fa-bar-chart"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-neutral-800">行程数据可视化</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 每日海拔变化图表 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4">每日最高海拔变化</h3>
+                    <div class="h-64">
+                        <canvas id="altitudeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 高反风险等级图表 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4">每日高反风险等级</h3>
+                    <div class="h-64">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 每日行驶里程图表 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4">每日行驶里程</h3>
+                    <div class="h-64">
+                        <canvas id="mileageChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 氧气价格对比图表 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold text-primary mb-4">各地区氧气价格对比</h3>
+                    <div class="h-64">
+                        <canvas id="oxygenPriceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 每日详细行程部分 -->
+        <section id="daily-itinerary" class="mb-12 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                    <i class="fa fa-calendar-check-o"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-neutral-800">每日详细行程</h2>
+            </div>
+
+            <!-- 行程选项卡导航 -->
+            <div class="bg-white rounded-t-xl shadow-sm mb-0 overflow-hidden">
+                <div class="flex overflow-x-auto scrollbar-hide">
+                    <button class="itinerary-tab active px-4 py-3 font-medium text-primary border-b-2 border-primary whitespace-nowrap focus:outline-none" data-day="1">第1天 (10.16)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="2">第2天 (10.17)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="3">第3天 (10.18)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="4">第4天 (10.19)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="5">第5天 (10.20)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="6">第6天 (10.21)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="7">第7天 (10.22)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="8">第8天 (10.23)</button>
+                    <button class="itinerary-tab px-4 py-3 font-medium text-neutral-500 hover:text-primary border-b-2 border-transparent whitespace-nowrap focus:outline-none" data-day="9">第9天 (10.24)</button>
+                </div>
+            </div>
+
+            <!-- 行程内容区域 -->
+            <div class="bg-white rounded-b-xl shadow-card p-6 mb-6">
+                <!-- 第1天行程 -->
+                <div class="itinerary-content active" id="day1">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第1天（10月16日）：北京→成都（集合日）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-smile-o mr-1"></i> 无高反风险
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行程主题</p>
+                            <p class="font-medium">抵达成都，休整准备</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">高反风险</p>
+                            <p class="font-medium text-green-600">无（低海拔）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">成都全季酒店武侯太平园地铁站店</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="font-medium text-lg mb-3">当日安排</h4>
+                        <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                            <li>北京飞成都（晚上11点-12点抵达），机场打车前往酒店办理入住；</li>
+                            <li>抵达酒店后简单整理行李，23:00前入睡（储备体力）。</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-medium text-lg mb-3">注意事项</h4>
+                        <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                            <li>下载"高德地图""大疆Fly"App，离线四川/云南地图；</li>
+                            <li>准备取车证件（身份证、驾驶证），检查摄影设备；</li>
+                            <li>高反物资采购：前往武侯区双楠路药店买红景天（若未提前备）、葡萄糖（50ml/支，备10支）、布洛芬，购"医用氧"2罐（10-15元/罐）；</li>
+                            <li>成都市区花粉少，注意酒店尘螨，检查房间是否有地毯（易积尘螨），可要求酒店更换无地毯房间，或自带除螨喷雾。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 第2天行程 -->
+                <div class="itinerary-content hidden" id="day2">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第2天（10月17日）：成都→新都桥</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-exclamation-triangle mr-1"></i> 高反风险：★★★★☆
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行驶里程</p>
+                            <p class="font-medium">约340公里</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行车时间</p>
+                            <p class="font-medium">约6.5小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">4298米（折多山口）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">新都桥黑石酒店</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">高反应对重点</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>折多山口停留≤20分钟，抵达后先静坐5分钟再下车，吸1次氧（10秒），勿跑跳；</li>
+                                <li>康定午餐吃7分饱，喝温水（不喝冰饮）；</li>
+                                <li>抵达新都桥后勿立即洗澡，开启酒店弥散供氧（流量1L/min），休息30分钟再活动。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>折多山口（海拔4298米）：318汉藏分界线，拍"西出折多"石碑，停留20分钟；</li>
+                                <li>新都桥摄影天堂（海拔3460米）：瓦泽乡拍杨树林黄昏，停临时停车带。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-medium text-lg mb-3">时间轴</h4>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-neutral-200">
+                                <thead>
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">时间</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">活动安排</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">注意事项</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-neutral-200">
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-neutral-700">08:30-09:30</td>
+                                        <td class="px-4 py-3 text-sm text-neutral-600">成都取车+出发</td>
+                                        <td class="px-4 py-3 text-sm text-neutral-600">买便携氧2罐，确认车辆保险</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-neutral-700">12:00-13:00</td>
+                                        <td class="px-4 py-3 text-sm text-neutral-600">康定午餐</td>
+                                        <td class="px-4 py-3 text-sm text-neutral-600">店旁"雪域大药房"补氧，吃7分饱</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-neutral-700">14:30-14:50</td>
+                                        <td class="px-4 py-3 text-sm text-neutral-600">折多山口游玩</td>
+                                        <td class="px-4 py-3 text-sm text-neutral-600">穿冲锋衣，吸1次氧，勿跑跳</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第3天行程 -->
+                <div class="itinerary-content hidden" id="day3">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第3天（10月18日）：新都桥→香格里拉镇（经理塘）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-orange-100 text-orange-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-exclamation-triangle mr-1"></i> 高反风险：★★★☆☆
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行驶里程</p>
+                            <p class="font-medium">约380公里</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行车时间</p>
+                            <p class="font-medium">约8小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">4718米（卡子拉山）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">珠玑境泊别院</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">高反应对重点</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>卡子拉山停留≤10分钟，戴帽子防头痛，吸1次氧；</li>
+                                <li>理塘午餐≤40分钟，避免久坐（起身慢走），不进县城深处；</li>
+                                <li>抵达香格里拉镇后，"亚丁药房"补氧（30元/罐，≥3罐/人），借制氧机（50元/晚），睡前吸30分钟。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>高尔寺山黑石城（4200米）：拍贡嘎雪山群峰，停留20分钟；</li>
+                                <li>天路十八弯（3990米）：拍盘山公路"银链"，停留15分钟；</li>
+                                <li>卡子拉山（4718米）：拍牦牛群+远山，停留10分钟；</li>
+                                <li>理塘西城门（4014米）：拍"此生必驾318"标识，停留10分钟。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第4天行程（高反最高风险日） -->
+                <div class="itinerary-content hidden" id="day4">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第4天（10月19日）：稻城亚丁一日游（高反最高风险日）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-exclamation-triangle mr-1"></i> 高反风险：★★★★★
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">景区里程</p>
+                            <p class="font-medium">约70公里（往返）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">游玩时间</p>
+                            <p class="font-medium">约8小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">4700米（五色海）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">珠玑境泊别院</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-danger/10 p-4 rounded-lg mb-6 border-l-4 border-danger">
+                        <h4 class="font-medium text-lg mb-3 text-danger">高反应对重点（生死攸关）</h4>
+                        <ul class="space-y-2 pl-6 list-disc text-neutral-700">
+                            <li>物资必带：便携氧3罐/人、布洛芬1粒、葡萄糖2支、保温杯（热水）、巧克力、血氧仪（＜80%需持续吸氧）；</li>
+                            <li>徒步策略：洛绒牛场→牛奶海走"之"字路，每30分钟休息5分钟，吸1次氧（15秒）；</li>
+                            <li>放弃原则：头痛加剧/恶心/心慌时，吸氧10分钟无缓解则下撤（选救援马，300元/单程）；</li>
+                            <li>紧急救援：景区医疗点0836-5724666，出现粉红色痰/步态不稳，立即下撤至稻城县人民医院。</li>
+                        </ul>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-3">
+                                <li class="bg-neutral-50 p-3 rounded-lg">
+                                    <p class="font-medium">短线：冲古寺→珍珠海（3800米）</p>
+                                    <p class="text-neutral-600 text-sm">徒步1.5小时，拍雪山倒影</p>
+                                </li>
+                                <li class="bg-neutral-50 p-3 rounded-lg">
+                                    <p class="font-medium">半长线：冲古寺→洛绒牛场→牛奶海（4600米）</p>
+                                    <p class="text-neutral-600 text-sm">徒步5小时，拍碧蓝湖泊</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">摄影建议</h4>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-neutral-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">景点</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">相机拍摄</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider bg-neutral-50">人像建议</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-neutral-200">
+                                        <tr>
+                                            <td class="px-3 py-2 text-sm font-medium text-neutral-700">冲古寺</td>
+                                            <td class="px-3 py-2 text-sm text-neutral-600">广角拍寺+雪山</td>
+                                            <td class="px-3 py-2 text-sm text-neutral-600">女生站经幡旁双手合十</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-3 py-2 text-sm font-medium text-neutral-700">洛绒牛场</td>
+                                            <td class="px-3 py-2 text-sm text-neutral-600">长焦拍央迈勇雪山</td>
+                                            <td class="px-3 py-2 text-sm text-neutral-600">两人坐草甸拍人像</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-3 py-2 text-sm font-medium text-neutral-700">牛奶海</td>
+                                            <td class="px-3 py-2 text-sm text-neutral-600">广角拍湖+岩石前景</td>
+                                            <td class="px-3 py-2 text-sm text-neutral-600">女生蹲湖边拍侧影</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第5天行程 -->
+                <div class="itinerary-content hidden" id="day5">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第5天（10月20日）：稻城→梅里雪山（匠庐雾浓顶酒店）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-orange-100 text-orange-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-exclamation-triangle mr-1"></i> 高反风险：★★☆☆☆
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行驶里程</p>
+                            <p class="font-medium">约410公里</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行车时间</p>
+                            <p class="font-medium">约8.5小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">4320米（无名山口）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">匠庐雾浓顶酒店</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">高反应对重点</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>无名山口停留≤15分钟，吸1次氧，快速拍景后上车；</li>
+                                <li>金沙江大拐弯（2400m）可正常活动（低海拔过渡）；</li>
+                                <li>入住匠庐雾浓顶酒店（全屋供氧），晚餐后吸30分钟氧，21:00前入睡。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>乡城白藏房（2865米）：拍白色藏房+杨树林，停留15分钟；</li>
+                                <li>金沙江大拐弯（2400米）：拍"Ω"形弯道，停留30分钟。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第6天行程 -->
+                <div class="itinerary-content hidden" id="day6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第6天（10月21日）：梅里雪山（雾浓顶日照金山）→明永冰川→梅里雪山（拾柒雪山酒店）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-orange-100 text-orange-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-exclamation-triangle mr-1"></i> 高反风险：★★☆☆☆
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行驶里程</p>
+                            <p class="font-medium">约80公里</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行车时间</p>
+                            <p class="font-medium">约3小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">3800米（明永冰川观景台）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">拾柒雪山酒店</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">高反应对重点</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>雾浓顶观日照金山穿厚外套+暖宝宝（0-2℃），每15分钟活动手脚，避免受凉；</li>
+                                <li>明永冰川徒步携带1罐便携氧，每30分钟休息5分钟，海拔爬升缓慢（2650m→3800m）；</li>
+                                <li>体力不足可租景区马匹（300元/单程），不强行登顶；</li>
+                                <li>入住拾柒酒店后，开启制氧机休息20分钟，缓解徒步疲劳。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>雾浓顶观景台（3550米）：梅里雪山日照金山最佳观景点，10月日出时间约7:10，停留40分钟；</li>
+                                <li>明永冰川（2650m-3800m）：梅里雪山最长冰川，徒步往返5小时，重点观赏"冰川舌""冰裂缝""雪山倒影"。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第7天行程 -->
+                <div class="itinerary-content hidden" id="day7">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第7天（10月22日）：梅里雪山（飞来寺日照金山）→虎跳峡→丽江（日沐山酒店）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-smile-o mr-1"></i> 高反风险：★☆☆☆☆
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行驶里程</p>
+                            <p class="font-medium">约380公里</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行车时间</p>
+                            <p class="font-medium">约8小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">4300米（白马雪山口）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">日沐山酒店</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">高反应对重点</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>飞来寺观日照金山穿厚外套，停留≤30分钟（避免长时间吹风）；</li>
+                                <li>白马雪山口停留15分钟，吸1次氧，快速拍景后上车；</li>
+                                <li>虎跳峡（1800m）无高反风险，可正常徒步；</li>
+                                <li>泡私汤≤20分钟（防缺氧头晕），泡前吸5分钟氧。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>飞来寺观景台（3400米）：梅里雪山"主峰特写最佳观景点"，10月日出时间约7:15，停留30分钟；</li>
+                                <li>白马雪山口（4300米）：拍"经幡+雪山林海"全景，停留15分钟；</li>
+                                <li>虎跳峡（上虎跳，1800米）：走景区步道拍"虎跳石+江水咆哮"，停留1.5小时。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第8天行程 -->
+                <div class="itinerary-content hidden" id="day8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第8天（10月23日）：丽江（玉龙雪山+蓝月谷）→泸沽湖（喜雾屿酒店）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-orange-100 text-orange-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-exclamation-triangle mr-1"></i> 高反风险：★★★☆☆
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行驶里程</p>
+                            <p class="font-medium">约220公里</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行车时间</p>
+                            <p class="font-medium">约5小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">4506米（玉龙雪山冰川公园）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">喜雾屿酒店</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">高反应对重点</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>索道前吸30分钟氧，抵达4506m后静坐5分钟；</li>
+                                <li>冰川公园停留≤1小时，不爬4680m步道，每20分钟吸1次氧；</li>
+                                <li>若头痛服布洛芬，仍不适则去丽江市人民医院（0888-5122345）。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>玉龙雪山冰川公园（4506米）：坐索道20分钟，停留1小时；</li>
+                                <li>蓝月谷（2800米）：拍玉液湖/镜潭湖，停留1.5小时。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第9天行程 -->
+                <div class="itinerary-content hidden" id="day9">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-primary">第9天（10月24日）：泸沽湖半日游→丽江古城（曼辰酒店）</h3>
+                        <div class="flex items-center">
+                            <span class="text-sm font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full">
+                                <i class="fa fa-smile-o mr-1"></i> 高反风险：★☆☆☆☆
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行驶里程</p>
+                            <p class="font-medium">约200公里</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">行车时间</p>
+                            <p class="font-medium">约4.5小时</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">最高海拔</p>
+                            <p class="font-medium">2690米（泸沽湖）</p>
+                        </div>
+                        <div class="bg-neutral-50 p-4 rounded-lg">
+                            <p class="text-sm text-neutral-500 mb-1">住宿推荐</p>
+                            <p class="font-medium">曼辰酒店</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">高反应对重点</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>泸沽湖2690m无高反风险，可正常环湖；</li>
+                                <li>丽江古城"纳西药房"补氧1罐（适配次日返程，无需额外应对）。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg mb-3">今日重点游玩</h4>
+                            <ul class="space-y-2 pl-6 list-disc text-neutral-600">
+                                <li>里格半岛观景台（2690米）：拍"爱心半岛"，停留30分钟；</li>
+                                <li>走婚桥（2690米）：走桥+拍草海，停留20分钟；</li>
+                                <li>女神湾（2690米，可选）：拍湖景人像，停留20分钟。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-neutral-800 text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-sm">© 2025 成都→丽江高原自驾全攻略 | 安全第一，享受旅程</p>
+                <p class="text-sm text-neutral-400 mt-2">本攻略仅供参考，实际情况请以当地天气和路况为准</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 行程选项卡切换
+        document.querySelectorAll('.itinerary-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.itinerary-tab').forEach(t => {
+                    t.classList.remove('active', 'text-primary', 'border-primary');
+                    t.classList.add('text-neutral-500', 'border-transparent');
+                });
+                
+                // 添加active类到当前选项卡
+                this.classList.add('active', 'text-primary', 'border-primary');
+                this.classList.remove('text-neutral-500', 'border-transparent');
+                
+                // 隐藏所有内容
+                document.querySelectorAll('.itinerary-content').forEach(content => {
+                    content.classList.add('hidden');
+                    content.classList.remove('active');
+                });
+                
+                // 显示对应内容
+                const day = this.getAttribute('data-day');
+                document.getElementById('day' + day).classList.remove('hidden');
+                document.getElementById('day' + day).classList.add('active');
+            });
+        });
+
+        // 图表初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 每日海拔变化图表
+            const altitudeCtx = document.getElementById('altitudeChart').getContext('2d');
+            new Chart(altitudeCtx, {
+                type: 'line',
+                data: {
+                    labels: ['10.16', '10.17', '10.18', '10.19', '10.20', '10.21', '10.22', '10.23', '10.24'],
+                    datasets: [{
+                        label: '每日最高海拔 (米)',
+                        data: [500, 4298, 4718, 4700, 4320, 3800, 4300, 4506, 2690],
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '海拔 (米)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 高反风险等级图表
+            const riskCtx = document.getElementById('riskChart').getContext('2d');
+            new Chart(riskCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['10.16', '10.17', '10.18', '10.19', '10.20', '10.21', '10.22', '10.23', '10.24'],
+                    datasets: [{
+                        label: '高反风险等级 (1-5星)',
+                        data: [0, 4, 3, 5, 2, 2, 1, 3, 1],
+                        backgroundColor: [
+                            '#10b981', '#f59e0b', '#f59e0b', '#ef4444', '#f59e0b', 
+                            '#f59e0b', '#10b981', '#f59e0b', '#10b981'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            title: {
+                                display: true,
+                                text: '风险等级'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 每日行驶里程图表
+            const mileageCtx = document.getElementById('mileageChart').getContext('2d');
+            new Chart(mileageCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['10.16', '10.17', '10.18', '10.19', '10.20', '10.21', '10.22', '10.23', '10.24'],
+                    datasets: [{
+                        label: '行驶里程 (公里)',
+                        data: [0, 340, 380, 70, 410, 80, 380, 220, 200],
+                        backgroundColor: '#f59e0b'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '里程 (公里)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 氧气价格对比图表
+            const oxygenCtx = document.getElementById('oxygenPriceChart').getContext('2d');
+            new Chart(oxygenCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['成都', '康定', '新都桥', '理塘', '香格里拉镇', '德钦', '明永冰川', '丽江', '泸沽湖'],
+                    datasets: [{
+                        label: '医用氧气价格 (元/罐)',
+                        data: [12, 20, 25, 25, 30, 35, 40, 25, 30],
+                        backgroundColor: '#10b981'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '价格 (元)'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```
